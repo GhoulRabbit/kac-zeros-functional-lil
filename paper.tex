@@ -1,0 +1,891 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\rank}{rank}
+\hypersetup{pdftitle={A functional law of the iterated logarithm for the zeros of Kac polynomials in the unit disk},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries A functional law of the iterated logarithm for the zeros\\
+of Kac polynomials in the unit disk\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove the sharp law of the iterated logarithm for the number of zeros of a random Littlewood polynomial in the closed unit disk, settling the conditional conclusion of Kawada's Remark~1.7.
+For partial sums with arbitrary nonconstant real i.i.d.\ coefficients having a sufficiently high finite moment, we prove a functional central limit theorem and identify the entire almost sure limit set in Strassen's normalization. The limiting covariance depends on the coefficient law only through the standardized fourth moment. In particular, fair signs and fair zero--one coefficients give the same limit process.
+We compare maxima over whole intervals of degrees with those of a Gaussian process. The comparison rests on a many-point expansion valid even at colliding angles, a rank bound for the resonances in that expansion, and a replacement argument that retains the squares of the coefficients.
+
+\section{Fluctuations across degrees}\label{sec:intro}
+
+Let $A_0,A_1,\ldots$ be independent copies of a real random variable of positive finite variance. For each $n$ put
+\[
+ P_n(z)=\sum_{j=0}^n A_j z^j,\qquad
+ D_n=\#\{z: P_n(z)=0,\ |z|\le 1\}-\frac n2 .
+\]
+Zeros are counted with multiplicity. We assign the zero polynomial a count of zero. The same sequence of coefficients is used for all $n$.
+
+For fair signs, Erdős's problem \#522 asks whether $D_n=o(n)$ almost surely \cite[p.~252]{Erdos}. Yakir \cite{Yakir} proved convergence in probability. Kawada \cite[Theorems~1.4, 1.6 and 1.9]{Kawada} proved the strong law, obtained the almost sure bound $O(n^{3/4}\sqrt{\log n})$ and computed the leading variance for signs. He proved the sharp law of the iterated logarithm for real Gaussian coefficients and formulated a conditional version for signs \cite[Remark~1.7]{Kawada}. The first consequence of our result is the following unconditional statement.
+
+\begin{theorem}\label{thm:signs}
+For fair signs, almost surely,
+\[
+ \limsup_{n\to\infty}\frac{D_n}{\sqrt{2c_\pm n\log\log n}}=1,\qquad
+ \liminf_{n\to\infty}\frac{D_n}{\sqrt{2c_\pm n\log\log n}}=-1,
+\]
+where, with $r(u)=\sin(u/2)/(u/2)$ and $r(0)=1$,
+\[
+ c_\pm=\frac1\pi\int_{\R}\frac{r'(u)^2}{1-r(u)^2}\,du-\frac16>0 .
+\]
+The same assertions hold for fair zero--one coefficients.
+\end{theorem}
+
+To state the path result, write $\xi_j=(A_j-\E A_j)/\sqrt{\Var A_j}$ and $m_i=\E\xi_0^i$. For $0<s\le t$, define
+\begin{equation}\label{eq:kernel}
+ K(s,t)=K(t,s)=s\left\{\frac1\pi\int_{\R}
+          \frac{r'(u)^2}{t/s-r(u)^2}\,du+\frac{m_4-3}{12}\frac{s}{t}\right\}.
+\end{equation}
+Set $K(s,0)=K(0,s)=0$ and $c=K(1,1)$. Let $Z$ be the continuous centered Gaussian process with covariance $K$, constructed below. Denote by $\cH_K$ its reproducing kernel Hilbert space on $[0,1]$. Thus the functions $K(t,\cdot)$ span a dense subspace and their pairwise inner products are $K(s,t)$. Write $D(x)$ for the linear interpolation of $D_n$ between successive integers.
+
+\begin{theorem}\label{thm:main}
+There is an absolute finite $p_0$ such that if $\E |A_0|^{p_0}<\infty$, then the following statements hold.
+\begin{enumerate}
+\item The random functions $t\mapsto D(Nt)/\sqrt N$ converge in law to $Z$ in $C[0,1]$.
+\item Almost surely the sequence of functions
+\[
+ t\longmapsto\frac{D(Nt)}{\sqrt{2N\log\log N}},\qquad N\ge 3,
+\]
+is relatively compact in $C[0,1]$. Its set of subsequential limits is the closed unit ball of $\cH_K$. For each fixed $q>1$ the same conclusion holds almost surely along $N=\lfloor q^k\rfloor$.
+\item For some absolute $\eta>0$, uniformly for $aN\le n,m\le bN$, where $0<a<b<\infty$ are fixed,
+\[
+ \frac{\Cov(D_n,D_m)}{N}=K(n/N,m/N)+O_{a,b,A_0}(N^{-\eta}).
+\]
+The Kolmogorov distance of $D_n/\sqrt{cn}$ from the standard normal law is $O_{A_0}(n^{-\eta})$.
+\end{enumerate}
+\end{theorem}
+
+The proof uses a high moment of fixed order. For definiteness $p_0=10^7$ suffices. We make no attempt to minimize it. Atoms at zero, asymmetry and a nonzero mean are allowed. In particular, we use the nominal degree $n$ even when the top coefficient vanishes.
+
+For a description of the kernel set
+\[
+ B_k=\frac1\pi\int_{\R} r(u)^{2k-2} r'(u)^2\,du \quad(k\ge 1).
+\]
+By Parseval applied to $r(u)=\int_{-1/2}^{1/2}e^{iuv}\,dv$, $B_1=1/6$. Near zero, $|r(u)|\le e^{-c_0 u^2}$ and $|r'(u)|\le C|u|$. Off a neighborhood of zero $|r|$ is bounded away from one and $r'$ is square integrable. Hence $0<B_k\le Ck^{-3/2}$. Expanding the integral in \eqref{eq:kernel} gives
+\begin{equation}\label{eq:series}
+ K(s,t)=s\sum_{k\ge 1} b_k(s/t)^k,\qquad
+ b_1=\frac{m_4-1}{12},\qquad b_k=B_k\quad(k\ge 2).
+\end{equation}
+All coefficients are nonnegative, including when $m_4=1$. Dividing the $k$th kernel by $\sqrt{st}$ gives the covariance $e^{-(k+1/2)|\log s-\log t|}$ on logarithmic time. This covariance is strictly positive definite on distinct positive times, as follows from the independent innovations of a stationary Ornstein--Uhlenbeck process. The term $k=2$ ensures strict positivity for $K$. Also, for $s\le t\le T$,
+\begin{equation}\label{eq:metric}
+ \E|Z(t)-Z(s)|^2
+ =c(t-s)+2s\sum_k b_k(1-(s/t)^k)\le C_T |t-s|^{1/2}.
+\end{equation}
+Indeed, split the sum at $t/(t-s)$ and use $1-x^k\le k(1-x)$ below that point. Gaussian moments give a continuous version, with integrable supremum on compact intervals. The extreme values at $1$ in the unit ball of $\cH_K$ are $\pm\sqrt c$, attained by $\pm K(1,\cdot)/\sqrt c$. Theorem~\ref{thm:signs} follows from Theorem~\ref{thm:main}, since both two-point laws in its statement have $m_4=1$.
+
+\subsection{A comparison on intervals of degrees}
+
+The main estimate controls a whole interval of degrees at the cost of one approximation error. It will also be used for the lower bound in the functional law, where we need to approximate probabilities of small boxes at a growing distance from the origin.
+
+\begin{proposition}\label{prop:max}
+Fix $0<a<b$, $L>0$ and $H>0$. On the coordinates $aN\le n\le bN$, let $T$ be the maximum of at most $N^H$ affine forms, each having sum of absolute linear coefficients at most $L$. The constant terms are unrestricted. Put
+\[
+ U=T((D_n/\sqrt N)_n),\qquad V=T((Z(n/N))_n).
+\]
+Under the hypotheses of Theorem~\ref{thm:main}, for some absolute $\eta>0$, uniformly in $u$ and the forms,
+\begin{equation}\label{eq:maxtail}
+ \Prob(V>u+N^{-\eta})-C N^{-\eta}
+ \le\Prob(U>u)\le
+ \Prob(V>u-N^{-\eta})+C N^{-\eta}.
+\end{equation}
+The assertion remains true if zeros on the unit circle receive weight $1/2$.
+\end{proposition}
+
+A one-dimensional normal approximation with a small power saving falls short here. Even the interval $[N,2N]$ contains $N+1$ highly dependent counts. A second obstacle is the effect of a single coefficient. Its square contributes to the fluctuations at order $\sqrt N$, yet for signs that square is deterministic. A replacement that retains just the first two moments of the coefficient would miss the term $-1/6$ in Theorem~\ref{thm:signs}.
+
+We first approximate the counts by a smooth angular integral. A fine regularization permits comparison with the actual zeros but has large derivatives. A coarser one permits replacement of the coefficients. To pass between them with a summable probability of error, we integrate a high-order expansion over many angles. Two angles in the expansion can be arbitrarily close. We control the characteristic function in the norm given by its covariance, then analyze each group of nearby angles in an orthonormal basis of its actual span. Resonances among the groups enter as integer linear forms. Their rank supplies the power of $n$ required to sum the expansion.
+
+For the smooth integral we determine the diagonal second derivatives, subtract a weighted sum of coefficient squares and replace the pairs $(\xi_j,\xi_j^2-1)$ by Gaussian pairs. We evaluate the covariance using a Laguerre expansion and prove \eqref{eq:maxtail} by smooth approximation of a maximum. Finally, reversal of a coefficient block permits independent trials for the lower bound in the functional law.
+
+
+\section{The angular integral}\label{sec:current}
+
+Put $\mu=\E A_0/\sqrt{\Var A_0}$, $\omega_j=(j-n/2)/n$ for $0\le j\le n$, and, for real coefficients $d=(d_0,\ldots,d_n)$, put
+\[
+ F_d(x)=\frac1{\sqrt{n+1}}\sum_{j=0}^n d_j e^{i\omega_j x},
+ \qquad Y_d(x)=(F_d(x),F_d'(x))\in\C^2 .
+\]
+All derivatives in $x$ are in this scaled variable. We work on $I_n=[0,\pi n]$ and regard $\C^2$ as $\R^4$. We use $Y=Y_\xi$, write $\mathbf 1$ for the constant coefficient vector and set $h(x)=\mu Y_{\mathbf 1}(x)$. Both components of $h$ are real. Summation by parts gives
+\begin{equation}\label{eq:drift}
+ |h(x)|\le C_\mu \sqrt n/(1+x),\qquad x\in I_n .
+\end{equation}
+
+Write $W_n$ for the discrepancy with unit-circle zeros counted with weight $1/2$, setting $W_n=0$ for the zero polynomial, and write $B_n^\partial$ for the number of unit-circle zeros. For a nonzero polynomial we have
+\begin{equation}\label{eq:winding}
+ D_n=W_n+\tfrac12 B_n^\partial,\qquad
+ W_n=\int_{I_n}\Psi_0(Y(x)+h(x))\,dx,\qquad
+ \Psi_0(u,v)=\frac1\pi\frac{\Im(\bar u v)}{|u|^2}.
+\end{equation}
+At an isolated zero we may give the integrand any value. Indeed the imaginary part of the logarithmic derivative extends across a real zero of an analytic function of $x$, since the pole has real residue. Over the full circle each factor $z-\alpha$ contributes $1$, $1/2$ or $0$ to the winding divided by $2\pi$, according as $|\alpha|<1$, $|\alpha|=1$ or $|\alpha|>1$. On the circle the middle case follows from $\Re(z/(z-\alpha))=1/2$ away from $\alpha$. The extra phase contributes $-n/2$, and conjugation reduces the full integral to the half-circle formula. Coefficient reversal conjugates $F_d$, hence negates $W_n$ exactly.
+
+Throughout the proof take
+\begin{equation}\label{eq:params}
+ \beta=1/100,\qquad a_n=n^{-\beta},\qquad
+ d_n^*=n^{-11/10},\qquad M_n=n^\beta .
+\end{equation}
+The parameter $d_n^*$ denotes a width. Let $\chi$ be a smooth function on $[0,\infty)$ taking values in $[0,1]$, equal to one on $[0,1]$ and zero on $[2,\infty)$. For $w>0$ define
+\[
+ \Psi_w(u,v)=\frac1\pi
+  \frac{\Im(\bar u v)}{|u|^2+w^2}
+  \chi(|u|/M_n)\chi(|v|/M_n),\qquad
+ J_n(d)=\int_{I_n}\Psi_{a_n}(Y_d(x))\,dx .
+\]
+We suppress $n$ in $\Psi_w$. In particular $|\Psi_w|\le|\Psi_0|$ off $u=0$ and, for $0<w\le 1$,
+\begin{equation}\label{eq:jets}
+ \|D^j\Psi_w\|_\infty\le C_j M_n w^{-1-j}.
+\end{equation}
+This follows by scaling $u$ by $w$ in $u/(|u|^2+w^2)$ and differentiating the cutoffs. Notice that the argument of $J_n$ in the next proposition is the \emph{centered} coefficient vector.
+
+\begin{proposition}\label{prop:unsmooth}
+Let $\tau=\beta/16$. For $p_0=10^7$ as in Theorem~\ref{thm:main},
+\[
+ \Prob\big\{|D_n-J_n(\xi)|+|W_n-J_n(\xi)|> n^{1/2-\tau}\big\}
+ \le C n^{-8}.
+\]
+Both differences have $L^2$ norm $O(n^{1/2-\tau})$.
+\end{proposition}
+
+We prove the proposition in Sections~\ref{sec:fourier}--\ref{sec:groups}. The proof uses only the fixed even order
+\[
+ p=20000
+\]
+in the high moment estimate. The order is large to make the later union over all degrees harmless. Constants may depend on this fixed order, the coefficient distribution and $\chi$.
+
+\section{A uniform expansion at many angles}\label{sec:fourier}
+
+Call $x\in I_n$ regular if
+\begin{equation}\label{eq:regular}
+ \left\|\frac{\ell x}{2\pi n}\right\|_{\R/\Z}\ge n^{-1+\beta}
+       \qquad(1\le \ell\le n^\beta,\ \ell\in\Z).
+\end{equation}
+Here $\|y\|_{\R/\Z}=\dist(y,\Z)$. The irregular points meet $O(n^{2\beta})$ unit intervals of the integer grid. For each $\ell$ there are $O(\ell)$ excluded intervals of length $O(n^\beta/\ell)$, giving this bound by summation. Regular points have distance at least $c_0 n^\beta$ from both ends of $I_n$ by the tests with $\ell=1,2$.
+
+For $l\le p$ regular points $x_1,\ldots,x_l$, write
+\[
+ \mathcal Y=(Y(x_1),\ldots,Y(x_l))=\sum_{j=0}^n \xi_j u_j,
+ \qquad g_j=t\cdot u_j,\qquad Q(t)=\sum_j g_j^2 ,
+\]
+where $t\in\R^{4l}$. The angles need not be distinct. The estimates also apply to subvectors, by giving the missing coordinates zero frequency.
+
+\subsection{Characteristic functions in the covariance norm}
+
+The finite-difference argument below is related to the inverse arguments of Do, Nguyen and Nguyen \cite{DNN}, Cook and Nguyen \cite{CN} and Kawada \cite[Section~9]{Kawada}. We need decay without a lower bound on the smallest eigenvalue of the covariance and without excluding any relations between different angles.
+
+\begin{lemma}\label{lem:decay}
+There is $\epsilon>0$ depending only on $p,\beta$ such that for all sufficiently large $n$,
+\begin{equation}\label{eq:decay}
+ |t|\le n^{5/4},\quad Q(t)\ge n^{2\epsilon}
+ \quad\Longrightarrow\quad
+ |\E e^{it\cdot\mathcal Y}|\le \exp(-c_0 n^\epsilon).
+\end{equation}
+For every $t$, $\max_j |g_j|^2\le C_p Q(t)/n$.
+\end{lemma}
+
+\begin{proof}
+Each $g_j$ is the real part of a sum
+\[
+ \sum_{\nu=1}^l (a_\nu+b_\nu j/n)e^{ijx_\nu/n},\qquad
+ \sum_\nu(|a_\nu|+|b_\nu|)\le C_p |t|/\sqrt n .
+\]
+Along any progression of step $h$ it satisfies a recurrence of order $d=4l$ with roots $e^{\pm ihx_\nu/n}$, each taken twice. The constant coefficient has modulus one and the sum of absolute coefficients is at most $2^d$. For a fixed $j$ choose the direction in which at least $n/2$ indices remain. The recurrence bounds $|g_j|^2$ by $C_p\sum_{i=1}^d |g_{j\pm ih}|^2$ in that direction. Average over $1\le h\le n/(2d)$. Each index on the right occurs at most $d$ times, proving the last assertion.
+
+Fix $0<c_1<c_2<\infty$. We claim that uniformly for $c_1\le |b|\le c_2$ and the $t$ in \eqref{eq:decay},
+\begin{equation}\label{eq:distance}
+  \sum_j\|b g_j\|_{\R/\Z}^2\ge n^\epsilon,
+   \qquad \epsilon=\frac{\beta}{100(p+4)} .
+\end{equation}
+Suppose otherwise. Fewer than $n^{3\epsilon}$ indices have distance at least $n^{-\epsilon}$ from an integer. Partition the indices into intervals of length $\lfloor n^{1-4\epsilon}\rfloor$, discarding the last incomplete interval and every interval containing such an index. At most $O(n^{1-\epsilon})$ indices are discarded.
+
+Simultaneous Dirichlet approximation gives an integer $h$ with
+\[
+ 1\le h\le C_p n^{p\epsilon},\qquad
+ \|hx_\nu/(2\pi n)\|_{\R/\Z}\le n^{-\epsilon}
+ \quad(1\le \nu\le l).
+\]
+Within each retained interval, split the indices into progressions modulo $h$. Each has length at least $c_p n^{1-(p+4)\epsilon}$. Choose a fixed integer $k>3/\epsilon$. The $k$th difference along such a progression of $b g_j$ has magnitude
+\[
+ O_{p,k,b}\big(n^{3/4}(2\pi n^{-\epsilon})^{k-1}\big)=o(1).
+\]
+Indeed, the difference multiplies a geometric sequence by the $k$th power of its ratio minus one, and the affine factor uses at most one difference. Rounding to the nearest integers changes this difference by at most $2^k n^{-\epsilon}$. Thus the rounded sequence has zero $k$th difference. It is constant, since it is integer valued, bounded by $C n^{3/4}$ and has length much greater than $n^{3/4}$. For detail, apply induction to the first differences, which are bounded by twice this bound. When they are constant, the total variation between the endpoints forces that integer constant to be zero. The induction starts with a vanishing first difference.
+
+Let $m$ be the rounded constant on one progression of length $L$. There exists an integer $1\le q\le (L-1)/d$ with
+\[
+ \|qh x_\nu/(2\pi n)\|_{\R/\Z}\ge c_p\qquad\text{for all }\nu .
+\]
+To see this, put $D=20p$ and average
+$D^{-2}|\sum_{j=0}^{D-1} e^{2\pi ij q y}|^2$ over these $q$, with $y=h x_\nu/(2\pi n)$. Since $Dh\le n^\beta$ for large $n$, \eqref{eq:regular} bounds the nonconstant terms in the average by $O_D(n^{1-\beta}/L)=o(1)$. The average is $1/D+o(1)$, whereas the expression is at least $4/\pi^2$ if $\|q y\|_{\R/\Z}\le1/(4D)$. The union bound proves the assertion.
+
+Apply the recurrence of step $qh$ to the first $d+1$ terms with this spacing. Its polynomial at one has modulus at least a fixed positive constant, by the choice of $q$. Since the values are within $n^{-\epsilon}$ of $m$, it follows that $|m|\le C_p n^{-\epsilon}$ and $m=0$. This holds throughout the retained intervals. There the sum of $g_j^2$ is at most $c_1^{-2} n^\epsilon$. On the discarded indices it is at most $C_p n^{-\epsilon}Q(t)$ by the first paragraph. This contradicts $Q(t)\ge n^{2\epsilon}$ and proves \eqref{eq:distance}.
+
+For independent copies $\xi,\xi'$ and $\varphi(v)=\E e^{iv\xi}$,
+\[
+ 1-|\varphi(v)|^2
+ =2\E\sin^2((\xi-\xi')v/2)
+ \ge 8\E\|(\xi-\xi')v/(2\pi)\|_{\R/\Z}^2 .
+\]
+Choose $c_1,c_2$ so that $(\xi-\xi')/(2\pi)$ has positive probability of falling in the range of \eqref{eq:distance}. Summing this inequality and using independence proves \eqref{eq:decay}.
+\end{proof}
+
+\subsection{Expansion against smooth tests}
+
+Let $G=(G_j)$ denote independent standard real Gaussians and let $\mathcal Y_G$ be the corresponding field vector. Write $\kappa_r$ for the $r$th cumulant of $\xi_0$. Define the commuting constant-coefficient operators
+\[
+ \cD_r=\sum_{j=0}^n (u_j\cdot\nabla)^r .
+\]
+For the application, $f$ will be a product of $l$ tests of the form
+\begin{equation}\label{eq:delta}
+ f_x(z)=\Psi_{d_n^*}(z+h(x))-\Psi_{a_n}(z),
+ \qquad z=(u,v)\in\C^2 .
+\end{equation}
+In particular, each test has mean zero under a real Gaussian coefficient vector. Reversal preserves its law, conjugates $z$ and changes the sign of both terms, since $h(x)$ is real.
+
+\begin{lemma}\label{lem:expansion}
+Take $R=100p$ and $f(z_1,\ldots,z_l)=\prod_{i=1}^l f_{x_i}(z_i)$. Uniformly over all regular tuples,
+\begin{equation}\label{eq:expansion}
+ \E f(\mathcal Y)
+ =\sum_{q=0}^{R}\frac1{q!}
+   \E\left[\left(\sum_{r=3}^{R}\frac{\kappa_r}{r!}\cD_r\right)^q
+                f(\mathcal Y_G)\right]+O(n^{-2p}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On $Q(t)\le n^{2\epsilon}$ the bound on $\max|g_j|$ gives
+\[
+ \log\E e^{it\cdot\mathcal Y}
+  =-\tfrac12Q(t)+\sum_{r=3}^{R}\frac{\kappa_r}{r!}\sum_j(ig_j)^r
+        +O_R\big(n^{1-(R+1)/2}Q(t)^{(R+1)/2}\big).
+\]
+Here and below the logarithm near one is expanded separately for each summand. The $R+1$ moment exists. The sum starting at $r=3$ is $O(n^{-1/2+3\epsilon})$. Truncating its exponential at order $R$ therefore gives a uniform error $O(n^{-10p})$. On the remaining portion of $|t|\le n^{5/4}$ the true characteristic function satisfies Lemma~\ref{lem:decay}. The Gaussian approximation there is bounded by a fixed polynomial in $Q$ times $e^{-Q/2}$, since $|\sum_j g_j^r|\le Q^{r/2}$. The same error bound holds.
+
+By \eqref{eq:jets} and compact support, the $L^1$ norm of the test is at most $C_p n^{(11/10+5\beta)p}$, including all translations. Its Fourier transform has integral at most $C_p n^{7p}$ in the indicated ball by the volume bound. Outside the ball its integral is $O(n^{-3p})$ by integration by parts. In fact, $k$ derivatives in a coordinate cost at most $C_{p,k}n^{(11/10)k}$ in the preceding $L^1$ bound, and $11/10<5/4$. Take $k$ sufficiently large and use a coordinate of maximal frequency. Fourier inversion now gives \eqref{eq:expansion}, with the multipliers $(ig_j)^r$ corresponding to the indicated derivatives. The proof never inverts the covariance of $\mathcal Y$.
+\end{proof}
+
+\subsection{Small values and the fine regularization}
+
+We use two consequences of Fourier inversion. For real rows $v_j$ in a fixed dimension $d$ with $\max_j |v_j|\le C/\sqrt n$ and $\sum_j v_jv_j^{\mathsf T}\ge c_0 I$, one has
+\begin{equation}\label{eq:coarse}
+ \sup_w\Prob\left\{\left|\sum_j v_j\xi_j-w\right|\le s\right\}
+ \le C'(s+n^{-1/2})^d .
+\end{equation}
+Indeed, $|\varphi(y)|\le e^{-c_1 y^2}$ near zero, so the product has Gaussian decay up to $c_2\sqrt n$. The concentration probability is bounded by $C_d s^d$ times the integral of the absolute characteristic function over $|t|\le 1/s$. For this inequality, majorize the indicator of the unit ball by a constant times a nonnegative Schwartz function whose Fourier transform is supported in the unit ball, then translate and scale. Such a function is obtained by squaring the modulus of the inverse transform of a smooth bump of sufficiently small support. Enlarging $s$ to at least $1/(c_2\sqrt n)$ proves \eqref{eq:coarse}.
+
+For a subvector of $\mathcal Y$ at regular points with the same covariance lower bound, the estimate improves to $C's^d$ for $s\ge n^{-1}$. Indeed when $Q(t)\le n^{2\epsilon}$ the maximal-coordinate bound in Lemma~\ref{lem:decay} gives Gaussian decay. For the rest of $|t|\le n$ use \eqref{eq:decay}. In particular, for $l\le p$ regular points at mutual distances at least $C_p$,
+\begin{equation}\label{eq:fineball}
+ \Prob\{|F_\xi(x_i)-w_i|\le s,\ 1\le i\le l\}\le C_p s^{2l},
+ \qquad s\ge n^{-1}.
+\end{equation}
+For the covariance check, summation by parts bounds each normalized exponential sum with weights $1,\omega_j,\omega_j^2$ by
+\begin{equation}\label{eq:abel}
+ \left|\frac1{n+1}\sum_{j=0}^n \omega_j^v e^{i\omega_j y}\right|
+ \le \frac{C}{1+\dist(y,2\pi n\Z)},\qquad v=0,1,2 .
+\end{equation}
+The diagonal two-dimensional blocks for $F_\xi(x_i)$ are $\frac12 I+O(n^{-\beta})$. The off-diagonal blocks are $O(1/|x_i-x_j|)$, using $\dist(x_i+x_j,2\pi n\Z)\ge |x_i-x_j|$ on $I_n$. This proves the claim by diagonal dominance.
+
+\begin{lemma}\label{lem:cells}
+Except on an event of probability $O(n^{-10})$, the following hold.
+\begin{enumerate}
+ \item $\sup_{I_n}|Y|\le M_n/4$.
+ \item On every unit interval of the integer grid intersected with $I_n$, the integral of $|\Psi_0|$ and the number of zeros of the complex field, with multiplicity, are $O(\log n)$ for both $Y$ and $Y+h$. Here zeros mean zeros of the first component.
+ \item At most $n^{7/20}$ such intervals contain a regular point $x\ge n^{1/2-\beta/2}$ with $|F_\xi(x)+h_1(x)|\le n^{-3/4}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On any complex disk of fixed radius with real center, $F_\xi$, its derivative and the entire sine and cosine sums formed from its imaginary and real parts on the real axis have bounded moments of their supremum through order $2000$, uniformly in the center and $n$. At a point this follows by expanding an even moment. A term containing a singleton index has mean zero and the remaining terms of order $2k$ involve at most $k$ distinct indices, with each coefficient $O(n^{-1/2})$. Cauchy's formula on twice the disk gives the supremum estimate. A union bound over $O(n)$ disks proves the first assertion.
+
+For each unit interval select $30$ real sample points in $I_n$, within a fixed distance of the interval, at pairwise distances and distances from both endpoints at least a sufficiently large constant. For large $n$ this can always be done by extending toward the middle of $I_n$. By \eqref{eq:abel} the vector of imaginary parts at these points has covariance bounded below. The shift is real. By \eqref{eq:coarse}, with probability $1-O(n^{-15})$ at least one sample of the imaginary part has modulus at least $1/n$. Both complex fields then have modulus at least $1/n$ there. Their suprema in disks of any fixed radius centered at the samples are at most $n$ with probability $1-O(n^{-15})$, using the moment bound and the deterministic bound $O(\sqrt n)$ for the shifts.
+
+For an analytic function $F$ on a disk of radius $4R$ centered at a real sample $s_0$, suppose $|F(s_0)|\ge n^{-1}$ and $\sup|F|\le n$, with the interval in the disk of radius $R$. The number of zeros in the radius $3R$ disk is $O(\log n)$ by Jensen. Divide by the Blaschke factors of these zeros in the radius $4R$ disk. The quotient $H$ has modulus at most $n$ there and $|H(s_0)|\ge n^{-1}$. It is zero-free in the radius $3R$ disk. The positive harmonic function $\log n-\log|H|$ is $O(\log n)$ on the radius $2R$ disk by Harnack's inequality. Its gradient on the radius $R$ disk is $O_R(\log n)$, bounding $|H'/H|$. Each Blaschke factor contributes at most $\pi$ to the integral of the absolute imaginary part of the logarithmic derivative from its linear numerator, and $O(1)$ from its denominator. This follows by integrating $|\Im(1/(x-\alpha))|$ on a real segment, ignoring isolated real poles. Thus the integral of $|\Psi_0|$ is $O(\log n)$. Taking the outer disks large enough and using the union bound proves the second assertion.
+
+For the last assertion take $s=n^{-3/4}$. On the regular part of each interval above the specified cutoff use a deterministic net of mesh at most $s/M_n$ with at most $C M_n/s$ regular points. By the first assertion and \eqref{eq:drift} the shifted derivative in this region is at most $M_n$ for large $n$. A hit gives a sample of modulus at most $2s$. For any fixed $l$ sufficiently separated intervals the probability of such samples in all of them is at most $(C_l M_n s)^l$ by \eqref{eq:fineball}. Call an interval successful if one of its net samples has modulus at most $2s$, irrespective of the derivative event. The expected number of ordered $l$-tuples of separated successful intervals is at most $C_l(nM_n s)^l$. If at least $n^{7/20}$ intervals succeed, at least $c_l n^{7l/20}$ ordered separated tuples succeed, since each choice rules out only a bounded number of further intervals. Take $l=200$ and use $nM_n s=n^{0.26}$. This proves the third assertion on that region.
+\end{proof}
+
+Let $\cG_n$ be the regular subset of $[n^{1/2-\beta/2},\pi n]$. On the event in Lemma~\ref{lem:cells}, the complement meets $O(n^{1/2-\beta/2}+n^{2\beta})$ unit intervals. Each costs $O(\log n)$ in the absolute integrals and the count of boundary zeros. On $\cG_n$ both cutoffs in the fine current are one. Outside the exceptional intervals of part~3 its difference from the actual winding density is at most
+\[
+  (d_n^* n^{3/4})^2 |\Psi_0|= n^{-7/10}|\Psi_0|.
+\]
+The remaining intervals each cost $O(\log n)$. By conjugation the estimates on the upper semicircle suffice for the full boundary count. It follows that for $U_n=D_n$ or $W_n$,
+\begin{equation}\label{eq:finereduction}
+ U_n-J_n(\xi)=\int_{\cG_n} f_x(Y(x))\,dx
+         +O(n^{1/2-\beta/2}\log n)
+\end{equation}
+outside an event of probability $O(n^{-10})$.
+
+\section{Integration of the expansion}\label{sec:groups}
+
+We prove the estimate
+\begin{equation}\label{eq:high}
+ \E\left|\int_{\cG_n} f_x(Y(x))\,dx\right|^p
+ \le C_p n^{p/2-\beta p/8}(\log n)^{C_p}.
+\end{equation}
+To see why relations among angles must be counted, consider a third cumulant joining three points. The elementary size estimate for its coefficient is $O(n^{-1/2})$. If all three points can vary freely, this saves only half a power of $n$, whereas three isolated factors require a saving of $3/2$ powers. The missing power comes from summing a factor concentrated near a signed relation among the three angles. Repeated or dependent relations require a separate count.
+
+\subsection{Orthonormal coordinates for nearby points}
+
+For a tuple in $\cG_n^p$ partition its indices into groups $C$. Within each group all the points will have bounded distance from the anchor $z_C=\min_{i\in C}x_i$. In the coefficient space $\R^{n+1}$ let $V_C$ be the span of the real coordinate rows of $Y_d(x_i)$, $i\in C$, as linear functions of $d$. We use an orthonormal basis of $V_C$, even when its dimension is smaller than $4|C|$.
+
+\begin{lemma}\label{lem:group}
+If a group has diameter at most $B$, each unit vector $e$ of $V_C$ can be written
+\[
+ e_j=n^{-1/2}\Re\!\left(e^{i\omega_j z_C} P(\omega_j)\right),
+ \qquad \|P\|_{C^1[-1/2,1/2]}\le C_{p,B}.
+\]
+For unit vectors $e^{(i)}\in V_{C_i}$, with repetitions of groups allowed and $2\le r\le R$,
+\begin{equation}\label{eq:osc}
+ \left|\sum_{j=0}^n\prod_{i=1}^r e^{(i)}_j\right|
+ \le C_{p,B,r} n^{1-r/2}
+ \sum_{\sigma\in\{-1,1\}^r}
+ \frac{1}{1+\dist(\sum_i\sigma_i z_{C_i},2\pi n\Z)} .
+\end{equation}
+For two distinct groups the scalar product is in particular $O_{p,B}((1+|z_C-z_{C'}|)^{-1})$.
+\end{lemma}
+
+\begin{proof}
+By the definition of the span, $P$ is a sum of affine functions of $\omega$ times $e^{i\omega(x_i-z_C)}$. First,
+$\|P\|_{C^1}\le C_{p,B}\|P\|_{L^2}$ uniformly, including when the frequencies approach each other. Indeed $P$ solves the monic differential equation with operator
+$\prod_{i\in C}(\partial_\omega-i(x_i-z_C))^2$.
+Its coefficients range over a compact set. The fundamental matrices for the initial data through order $2|C|-1$ at zero depend continuously on these coefficients and are uniformly bounded. On the compact set of initial vectors of norm one and allowable coefficients, the $L^2$ norm of the solution has positive minimum by uniqueness. Scaling gives the claimed inequality.
+
+On squaring the representation, the nonoscillating term in $\sum_j e_j^2$ is
+$\frac12\|P\|_{L^2}^2+O_{p,B}(n^{-1}\|P\|_{L^2}^2)$ by a Riemann sum. The term with phase $2z_C$ is $O_{p,B}(n^{-\beta}\|P\|_{L^2}^2)$ by summation by parts and regularity. Thus $\|P\|_{L^2}$ is bounded. Expanding the real parts in the product and applying summation by parts proves \eqref{eq:osc}. The last assertion uses $z_C,z_{C'}\in I_n$.
+\end{proof}
+
+Choose a partition with bounded diameters such that every scalar product between unit vectors of different groups has modulus at most $1/(100p)$. To construct it, take $L_0=1$ and choose each $L_{i+1}$ so large that the last assertion of Lemma~\ref{lem:group} with $B=pL_i$ gives this bound beyond $L_{i+1}$. Among the $p$ intervals $(L_i,L_{i+1}]$, $0\le i<p$, one contains no adjacent gap in the sorted tuple. Split at gaps larger than $L_i$ for the first such $i$. Diameters are bounded by an absolute constant depending only on $p$, denoted below by $B$. Ties can be resolved by the index order.
+
+For each group take the coordinates $v_C$ of the standard Gaussian coefficient vector on the chosen basis. The stacked vector $v=(v_C)_C$ has covariance $I+\Gamma$, with zero diagonal blocks of $\Gamma$. Its dimension is at most $4p$. Every matrix obtained by multiplying separate off-block entries by factors in $[0,1]$, symmetrically, has the corresponding covariance between $\frac12 I$ and $2I$ by diagonal dominance. All coordinate choices can be made measurably by applying Gram--Schmidt to the rows in index order and skipping remainders of norm zero.
+
+\subsection{Absolute integrals within a group}
+
+The following estimate is used after differentiating Gaussian densities. Let $k_C=\lfloor z_C\rfloor$. At fixed $k_C$ all the points of the group lie in $I=[k_C,k_C+B+1]\cap I_n$. For a fixed $\lambda>0$,
+\begin{equation}\label{eq:local}
+ \int_{(I\cap\cG_n)^m}
+  \E \prod_{i=1}^m |f_{x_i}(\lambda Y_G(x_i))|\,d\mathbf x
+ \ \le C_{p,\lambda,B}
+ \begin{cases}
+  (\log n)^m,& k_C\le n^{3/5},\\
+  n^{-\beta/2},& k_C> n^{3/5},
+ \end{cases}
+ \qquad 1\le m\le p .
+\end{equation}
+
+Here is a proof. The integral equals the $m$th moment of the integral of the absolute test. The analytic bound in the proof of Lemma~\ref{lem:cells} applies on any such fixed interval, with the scale $\log n$ there replaced by
+\[
+ C_B\big(1+\log^+\sup_{|\zeta-x_*|\le 4R_0}|F(\zeta)|
+                       +\log^- |F(x_*)|\big),
+\]
+where $F$ is the shifted or unshifted Gaussian field, $x_*$ is any point of $I\cap\cG_n$ and $R_0>B+2$. Here $\log^+ y=\max(\log y,0)$, $\log^-y=\max(-\log y,0)$. This bound follows by dividing by the supremum in the same Blaschke factorization. At $x_*$ the two-dimensional Gaussian density is bounded uniformly, even with the shift, by \eqref{eq:abel}. The negative logarithm therefore has bounded moments of every fixed order. The Gaussian supremum without the shift has bounded moments by Cauchy's formula. The deterministic shift is $O_B(\sqrt n)$ on these disks, and $O_B(n^{-1/10})$ if $k_C>n^{3/5}$, by the same summation by parts as in \eqref{eq:drift}, absorbing the bounded imaginary displacement in the weights. Consequently all moments of order $q$ of the absolute integral are $O_q((\log n)^q)$ in the first range and $O_q(1)$ in the second.
+
+In the second range its first moment is $O(a_n)$. Indeed, compare the fine and coarse widths at the same shifted input $(U,V)$. Their absolute difference is bounded by
+\[
+ C\frac{|V|}{|U|}\min(1,a_n^2/|U|^2).
+\]
+The density of $U$ is bounded, and $\E(|V|\mid U)\le C(1+|U|)$ by Gaussian regression and the covariance lower bound for $U$. Integration in polar coordinates, splitting at $a_n$ and at one, gives $O(a_n)$. Removing the shift at coarse width costs $O(n^{3\beta-1/10})=O(a_n)$ by \eqref{eq:jets}. Cauchy--Schwarz between moments $1$ and $2m-1$ proves \eqref{eq:local}.
+
+\subsection{Resonance rank and summation}
+
+Expand the even moment on the left of \eqref{eq:high} by Fubini and Lemma~\ref{lem:expansion}. The uniform error costs $O(n^{-p})$. For a tuple with the partition just constructed, the test at Gaussian input is a product of functions of the separate $v_C$. Changing coefficient $j$ differentiates it by
+\[
+ \sum_{C,a} e_{C,a,j}\,\partial_{v_{C,a}},
+\]
+where $e_{C,a}$ is the $a$th basis vector of $V_C$. Thus each operator $\cD_r$ is a sum of $r$th derivatives with coefficients bounded by \eqref{eq:osc}. These derivatives can all be moved to the density of $v$ by integration by parts. The bounds on the spectrum of $I+\Gamma$ make this legitimate regardless of the distances inside groups.
+
+Expand the differentiated density in its off-block covariance entries, one at a time, using
+\[
+ H(\gamma)=H(0)+\gamma\int_0^1 H'(t\gamma)\,dt .
+\]
+Each used entry joins two distinct groups and has absolute value at most $C_p/(1+|z_C-z_{C'}|)$. All mixed derivatives in this expansion are bounded by $C_p e^{-c_p|v|^2}$, by the spectral bounds above. If a group containing just one point is untouched by every derivative from the cumulants and by every used covariance entry, the integral vanishes. In fact its coordinates are then independent standard Gaussians and its test has mean zero by \eqref{eq:delta}. We discard these zero terms before taking absolute values.
+
+For every remaining term, record the following list of linear forms in the anchors.
+\begin{itemize}
+ \item Each used covariance entry contributes $z_C-z_{C'}$ with order $r=2$.
+ \item A derivative from an operator $\cD_r$, $r\ge3$, contributes one signed sum of its $r$ anchors as in \eqref{eq:osc}, with order $r$. We sum over the finitely many sign choices.
+\end{itemize}
+An occurrence of a group counts even if opposite signs cancel in the form. With the list indexed by $j$, put
+\[
+ d=\rank (L_j)_j,\qquad
+ A=\sum_j(r_j/2-1),
+\]
+where rank is over $\R$. Write $v_0$ for the number of groups and $s_0$ for the number containing a single point. We claim that
+\begin{equation}\label{eq:rankcount}
+ s_0\le 2d+2A,\qquad v_0-d-A\le p/2 .
+\end{equation}
+Select a basis of forms from the list. A basis form can touch at most $r_j$ distinct groups. Any group untouched by the basis has coefficient zero in all forms. To touch such a group a dependent form must use it at least twice, with cancellation. A dependent order-two form touches no new group because it joins two distinct groups. A dependent form of order $r_j\ge3$ touches at most $\lfloor r_j/2\rfloor\le r_j-2$ new groups. Thus the number touched is at most
+$\sum_{\rm basis} r_j+\sum_{\rm dependent}(r_j-2)=2d+2A$.
+Every singleton must be touched. Since $p\ge 2v_0-s_0$, both inequalities follow.
+
+The coefficient of the absolute Gaussian integral is at most
+\begin{equation}\label{eq:sumweight}
+ C_p n^{-A}\prod_{j\ {\rm in\ basis}}
+ \frac{1}{1+\dist(L_j(\mathbf k),2\pi n\Z)} ,
+\end{equation}
+where $\mathbf k=(k_C)_C$. Indeed, replacing anchors by their integer parts costs at most a fixed factor and the other denominators can be dropped. The dominating density $C_p e^{-c_p|v|^2}$ is a constant times a product of independent Gaussian densities of fixed variance. Under each of these densities the field within a group has precisely the distribution used in \eqref{eq:local}, because its rows are in $V_C$. For fixed $\mathbf k$ we can now enlarge the integration to the product of the full group intervals in \eqref{eq:local}, losing the restrictions that selected the partition. This also disposes of any dependence of the bases on the tuple.
+
+Choose $d$ pivot columns for the basis matrix. With the other $v_0-d$ integer coordinates fixed, the pivot coordinates map injectively to the $d$ integer values of the forms, each of size $O_p(n)$. The sum of the product of denominators in \eqref{eq:sumweight} over the pivot coordinates is $O_p((\log n)^d)$, since in one dimension
+\[
+ \sum_{|j|\le C_p n}(1+\dist(j,2\pi n\Z))^{-1}=O_p(\log n).
+\]
+Use the logarithmic bound of \eqref{eq:local} for those pivot groups. For each free group, summing \eqref{eq:local} costs at most
+$C_p(n^{3/5}(\log n)^p+n^{1-\beta/2})$.
+Thus the total, for each term, is bounded by
+\[
+ C_p(\log n)^{C_p} n^{(v_0-d)(1-\beta/2)-A}.
+\]
+When $v_0-d\ge p/4$, \eqref{eq:rankcount} makes the exponent at most $p/2-\beta p/8$. When $v_0-d<p/4$, the bound follows from $A\ge0$. There are only a fixed number of partitions, derivative choices and forms. This proves \eqref{eq:high}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:unsmooth}]
+By Markov's inequality, the probability that the absolute value of the integral in \eqref{eq:finereduction} exceeds $n^{1/2-\tau}/4$ is at most $C_p n^{-\beta p/16}(\log n)^{C_p}$. Here $\beta p/16=12.5$. The deterministic error in \eqref{eq:finereduction} is $o(n^{1/2-\tau})$. This proves the asserted probability bound. The deterministic inequalities $|D_n|,|W_n|\le n$ and $|J_n|\le C n^{1+2\beta}$ give the $L^2$ conclusion.
+\end{proof}
+
+\section{Replacement of the coefficients and their squares}\label{sec:replacement}
+
+For $n$ comparable to $N$ write
+\[
+ h_{nj}=\frac{j-n/2}{n+1}\quad(0\le j\le n),\qquad
+ H_n(d)=\sum_{j=0}^n h_{nj}(d_j^2-1).
+\]
+We extend $h_{nj}$ by zero for $j>n$. The statistic $H_n$ occurs in Kawada's variance analysis \cite[Theorem~1.8]{Kawada}. We remove it with a coefficient adapted to the regularization. This makes the remaining diagonal second derivatives small enough for a simultaneous comparison over all the degrees.
+
+\subsection{Derivative estimates}
+
+Let $U,V$ be independent circular complex Gaussians with $\E|U|^2=1$, $\E|V|^2=1/12$. A circular complex Gaussian of variance $v$ has independent real and imaginary parts of variance $v/2$. Define
+\[
+ \gamma_n=\E\left[\frac{|U|^2\chi(|U|/M_n)}{|U|^2+a_n^2}\right]
+            \frac{\E[|V|^2\chi(|V|/M_n)]}{\E |V|^2},
+ \qquad R_n(d)=J_n(d)-\gamma_n H_n(d).
+\]
+Thus $0\le\gamma_n\le1$ and
+\begin{equation}\label{eq:gamma}
+ 1-\gamma_n=O(n^{-2\beta}\log n)
+\end{equation}
+by the exponential density of $|U|^2$ and the Gaussian tails.
+
+\begin{lemma}\label{lem:derivative}
+For standard real Gaussian coefficients,
+\begin{equation}\label{eq:hessmean}
+ \E\partial_j^2 J_n(G)
+   =2\gamma_n h_{nj}+O(n^{-1+6\beta}\log n),\qquad 0\le j\le n.
+\end{equation}
+Let $X$ have independent coordinates, each a copy of $\xi_0$ or a standard normal, with at most one coordinate optionally replaced by zero. Uniformly in these choices,
+\begin{equation}\label{eq:mixedder}
+ \|\partial_j^k R_n(X)\|_{1000}
+ \le C n^{(1-k)/2+8\beta}\qquad (k=1,2,3).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $w_j(x)=(e^{i\omega_j x},i\omega_j e^{i\omega_j x})/\sqrt{n+1}$ denote the coefficient direction. Parseval on the full circle after removing the common phase gives
+\begin{equation}\label{eq:parseval}
+ \int_{I_n}|Y_d(x)|^2\,dx\le C |d|^2 .
+\end{equation}
+By \eqref{eq:jets}, for all orders $s\ge 1$ and indices,
+\begin{align}
+ \|\partial_{j_1}\cdots\partial_{j_s} J_n\|_\infty
+ &\le C_s n^{1-s/2+(s+2)\beta},\label{eq:crude}\\
+ \sup_d |\nabla\partial_j^k J_n(d)|
+ &\le C_k n^{(1-k)/2+(k+3)\beta}\qquad(k\ge 0),\label{eq:grad}\\
+ \sup_d\|\nabla^2 J_n(d)\|_{\op}&\le C n^{4\beta}.\label{eq:hess}
+\end{align}
+For \eqref{eq:grad}, test the gradient against a unit vector $e$. Bound the $k$ individual directions by $C/\sqrt n$ and apply Cauchy--Schwarz and \eqref{eq:parseval} to $Y_e$. For \eqref{eq:hess} apply \eqref{eq:parseval} to both directions.
+
+The covariance of $Y_G(x)$ differs from that of $(U,V)$ in real coordinates by
+\[
+ O\big(n^{-1}+(1+\dist(2x,2\pi n\Z))^{-1}\big).
+\]
+Indeed its complex covariance without conjugating the second factor is bounded by \eqref{eq:abel} at $2x$. With conjugation the mixed entry is zero and the variances are $1,(n+2)/(12n)$. Interpolating Gaussian covariances in $\E D^2\Psi_{a_n}(Y_G(x))[w_j,w_j]$ costs, after integration, $O(n^{-1+6\beta}\log n)$ by the fourth derivative bound. We use here the Gaussian differentiation formula
+\[
+ \frac{d}{dt}\E f(X_t)=\tfrac12\sum_{a,b} \Sigma'_{ab}(t)
+           \E\partial_{ab} f(X_t),\qquad X_t\sim N(0,\Sigma(t)),
+\]
+obtained by differentiating the Gaussian density and integrating by parts. One can add a small multiple of the identity and pass to the limit at singular covariances.
+
+At the independent circular pair, only terms differentiating once in each component survive. Gaussian integration by parts shows that the expected Jacobians of the two radial maps
+\[
+ u\mapsto\frac{u\chi(|u|/M_n)}{|u|^2+a_n^2},
+       \qquad v\mapsto v\chi(|v|/M_n)
+\]
+are the two scalar factors defining $\gamma_n$, times the identity. For a direction $(z,w)$ the expected second derivative is therefore $2\gamma_n\Im(\bar z w)/\pi$. Integrating in the direction $w_j(x)$ gives exactly $2\gamma_n h_{nj}$, proving \eqref{eq:hessmean}.
+
+To estimate the mean of $\partial_j^k J_n(X)$, replace the random coordinates by Gaussians one at a time. Their means and variances match, so Taylor's formula and \eqref{eq:crude} with $s=k+3$ give total cost $O(n^{(1-k)/2+(k+5)\beta})$. Restoring a missing coordinate costs at most $C n^{-k/2+(k+4)\beta}$ by a second-order bound. At Gaussian input the odd-order means vanish by evenness of $J_n$. At order two use \eqref{eq:hessmean}. Subtraction of $\gamma_n H_n$ gives the desired mean bound.
+
+For completeness, if $X^{(i)}$ replaces coordinate $i$ by an independent copy and $q$ is a power of two at least two, then
+\begin{equation}\label{eq:efron}
+ \|g(X)-\E g(X)\|_q\le C_q
+ \left\|\left(\sum_i |g(X)-g(X^{(i)})|^2\right)^{1/2}\right\|_q .
+\end{equation}
+Use independent fresh copies for all replacements. For $q=2$ this is Efron--Stein. For $q\ge 4$ apply that inequality to $|g-\E g|^{q/2}$. By exchangeability of each pair and Hölder's inequality, with $T=g-\E g$ and $S$ the square root in \eqref{eq:efron},
+\[
+ \|T\|_q^q\le \|T\|_{q/2}^{q}+C_q \|T\|_q^{q-2}\|S\|_q^2 .
+\]
+Induction proves \eqref{eq:efron}.
+
+Take $g=\partial_j^k J_n$, $q=1024$, and $B_*=1+\max_i(|X_i|+|X_i'|)$ over old and fresh variables. Taylor expansion at $X$ in each coordinate gives
+\[
+ S\le B_* |\nabla g(X)|+C B_*^2\sqrt n\max_i\|\partial_i^2 g\|_\infty .
+\]
+The moment assumption gives $\|B_*^2\|_{1024}\le Cn^\beta$, by bounding a high moment of the maximum by the sum. Now \eqref{eq:grad} and \eqref{eq:crude} with $s=k+2$ give
+$\|S\|_{1024}\le C n^{(1-k)/2+(k+5)\beta}$. The centered derivatives of $H_n$ have the same bounds directly. Together with the mean estimates this proves \eqref{eq:mixedder}.
+\end{proof}
+
+\subsection{A comparison for smooth functions of many degrees}
+
+Fix $0<a<b$, take all degrees $aN\le n\le bN$ and use the common normalization $\sqrt N$. For vectors $x,y$ indexed by the coefficients put
+\begin{equation}\label{eq:lifted}
+ S_n(x,y)=\frac1{\sqrt N}
+ \left(R_n(x)+\gamma_n\sum_j h_{nj}y_j\right),\qquad S=(S_n)_n.
+\end{equation}
+The pairs to be compared are
+\[
+ (\xi_j,\xi_j^2-1)\quad\text{and}\quad
+ (G_j,L_j),\qquad
+ L_j=m_3G_j+\sqrt{m_4-1-m_3^2}\,G'_j ,
+\]
+where the $G'_j$ are independent standard normals independent of $G$. Their covariance matrices agree by construction, including when the square root vanishes. The vectors in \eqref{eq:lifted} are respectively $(J_n(\xi)/\sqrt N)_n$ and a vector denoted by $T^G$. Both have mean zero by reversal and centering.
+
+For a smooth test $f$ on the degree coordinates use
+\[
+ |f|_r=\sup_z \sum_{n_1,\ldots,n_r}
+        |\partial_{n_1}\cdots\partial_{n_r} f(z)| .
+\]
+\begin{proposition}\label{prop:replace}
+For tests with bounded derivatives through order three,
+\begin{equation}\label{eq:replace}
+ \left|\E f((J_n(\xi)/\sqrt N)_n)-\E f(T^G)\right|
+ \le C N^{-1/2+27\beta}\sum_{r=1}^3 |f|_r .
+\end{equation}
+The same bound with the last sum replaced by one holds for each coordinate product $f(z)=z_n z_m$.
+\end{proposition}
+
+\begin{proof}
+Replace one pair at a time. Set pair $j$ to zero for the base point, with the other pairs in their current state, and denote the vector at the base by $S^0$. Inserting $(x,y)$ changes it by
+\[
+ \Delta=B x+C y+E x^2+F x^3+\mathcal R(x).
+\]
+Here $B,E,F$ are the first three Taylor coefficients of $R_n/\sqrt N$ in coordinate $j$, and $C_n=\gamma_n h_{nj}/\sqrt N$. They are independent of the inserted pair. Lemma~\ref{lem:derivative}, taking a maximum over $O(N)$ degree coordinates at cost at most $O(N^\beta)$ in $L^{1000}$, gives
+\begin{align*}
+ \big\|\|B\|_\infty\big\|_{1000}&\le C_0 N^{-1/2+9\beta},&
+ \|C\|_\infty&\le C_0 N^{-1/2},\\
+ \big\|\|E\|_\infty\big\|_{1000}&\le C_0 N^{-1+9\beta},&
+ \big\|\|F\|_\infty\big\|_{1000}&\le C_0 N^{-3/2+9\beta}.
+\end{align*}
+By \eqref{eq:crude}, $\|\mathcal R(x)\|_\infty\le C_0 N^{-3/2+6\beta}|x|^4$.
+
+Expand $f(S^0+\Delta)$ to second order at $S^0$. In the linear term the contributions of $Bx+Cy+Ex^2$ agree for the two inputs. The rest costs at most $C |f|_1 N^{-3/2+9\beta}$ in expectation. In the quadratic term the contribution of $Bx+Cy$ paired with itself agrees, since the two covariance matrices agree. The remaining products cost at most $C |f|_2 N^{-3/2+18\beta}$. The Taylor remainder costs at most $C |f|_3 N^{-3/2+27\beta}$ by the third moment of $\|\Delta\|_\infty$. Summing over $O(N)$ pairs proves \eqref{eq:replace}.
+
+For a coordinate product the only additional requirement is a bound on the linear term at the base. Each coordinate of $S^0$ has $L^2$ norm $O(N^{5\beta})$. Indeed, for $J_n$ the preceding mean replacement argument with $k=0$ bounds its mean by $O(N^{1/2+5\beta})$, using the zero Gaussian mean. The proof of \eqref{eq:efron} with \eqref{eq:grad} at $k=0$ gives the same bound on its centered $L^2$ norm. The quadratic and linear sums in \eqref{eq:lifted} have $L^2$ norm $O(\sqrt N)$ before normalization, by independence across pairs. Cauchy--Schwarz therefore bounds the extra linear error by $C N^{-3/2+14\beta}$ per replacement. This proves the assertion for products.
+\end{proof}
+
+\section{The covariance calculation}\label{sec:cov}
+
+We evaluate the covariance of $T^G$ by first computing the covariance of $J_n(G)$ for the common real Gaussian sequence. In this section $aN\le n\le m\le bN$. Write
+\[
+ K_0(s,t)=s\sum_{k\ge1} B_k(s/t)^k,\qquad 0<s\le t .
+\]
+
+\begin{lemma}\label{lem:realcov}
+Uniformly over the indicated degrees,
+\[
+ \frac1N\Cov(J_n(G),J_m(G))=K_0(n/N,m/N)+O(N^{-\beta/2}).
+\]
+\end{lemma}
+
+\begin{proof}
+We pass from the real Gaussian fields to circular complex ones on the half-circle. Denote by $C_{n,m}(\theta,\phi)$ the covariance of the two integrands $\Psi_{a_n}(Y_G(n\theta))$ and $\Psi_{a_m}(Y_G(m\phi))$ with their respective degree parameters. Use $C^\circ_{n,m}$ for the analogous covariance with a common sequence of independent circular complex Gaussian coefficients of variance one. Both integrands have zero mean in either case, by reversal in the real case and by independence of the two components within a circular pair in the complex case.
+
+For $\theta,\phi\in[0,\pi]$, each entry of the cross-covariance matrix of the two four-dimensional fields is bounded by $C/(1+N|\theta-\phi|)$. Indeed all sums involve weights of bounded variation in $j$, normalized by $O(N^{-1})$, and phases $j(\theta-\phi)$ or $j(\theta+\phi)$ up to constant shifts. In both cases the angular distance from $2\pi\Z$ is at least $|\theta-\phi|$. Interpolate the off-diagonal covariance block from zero to its full value. The first derivative at zero vanishes by evenness of both tests, so two Gaussian differentiations and \eqref{eq:jets} give
+\begin{equation}\label{eq:tailcov}
+ |C_{n,m}|+|C^\circ_{n,m}|
+ \le \frac{C N^{8\beta}}{(1+N|\theta-\phi|)^2}.
+\end{equation}
+For $N|\theta-\phi|\le N^{1/3}$ interpolate directly between the full real and circular covariance matrices. Their differences arise only from expectations of products without conjugation. With $e(\theta)=(1+N\min(\theta,\pi-\theta))^{-1}$, these differences are $O(e(\theta)+e(\phi))$, by summation by parts at $2\theta,2\phi,\theta+\phi$. One differentiation bounds $|C_{n,m}-C^\circ_{n,m}|$ by $C N^{6\beta}(e(\theta)+e(\phi))$. Integrating on this strip and using \eqref{eq:tailcov} on its complement, the cost after multiplication by $nm/N$ is
+\[
+ O(N^{6\beta-2/3}\log N + N^{8\beta-1/3}).
+\]
+The circular covariance depends only on $\theta-\phi$, since simultaneous angular translation rotates the common coefficients and gives each field a constant phase. The triangular weight $\pi-|y|$ in the double integral can be replaced by $\pi$ on $[-\pi,\pi]$ at cost $O(N^{-1+8\beta}\log N)$ by \eqref{eq:tailcov}. Removing both cutoffs $\chi$ costs less than any negative power of $N$ by Gaussian tails and $a_n^{-1}\le C N^\beta$.
+
+For this last, circular integral there is an exact formula. Let $\zeta_j$ be the circular coefficients and put
+\[
+ U_n(s,\theta)=
+ \frac{\sum_{j=0}^n \zeta_j e^{j(s+i\theta)}}
+      {(\sum_{j=0}^n e^{2js})^{1/2}},\qquad
+ L_w(z)=\tfrac12\log(|z|^2+w^2).
+\]
+At $s=0$, $\partial_s L_{a_n}(U_n(s,\theta))$ equals $\pi n$ times the uncut integrand. This follows by differentiating the normalization, which subtracts $n/2$ from the index $j$. Thus the normalized covariance, up to the errors above, is
+\begin{equation}\label{eq:logcov}
+ \frac1{\pi N}\int_{-\pi}^\pi
+ \left.\partial_s\partial_t
+ \Cov\big(L_{a_n}(U_n(s,y)),L_{a_m}(U_m(t,0))\big)
+ \right|_{s=t=0}dy .
+\end{equation}
+
+For jointly circular, standard complex Gaussians $U_1,U_2$, let $Q=|\E U_1\bar U_2|^2$. Then
+\begin{equation}\label{eq:lag}
+ \Cov(L_v(U_1),L_w(U_2))
+ =\sum_{k\ge1}\frac{b_{v,k}b_{w,k}}{4k^2}Q^k,\qquad
+ b_{v,k}=\int_0^\infty e^{-x}\left(\frac{x}{x+v^2}\right)^k dx .
+\end{equation}
+Indeed the orthonormal Laguerre polynomials for $e^{-x}dx$ have generating function $(1-z)^{-1}\exp(-xz/(1-z))$. Multiplying two generating functions at $|U_1|^2,|U_2|^2$ and integrating gives $(1-Qz_1z_2)^{-1}$ by the Gaussian determinant formula. The coefficient of order $k\ge1$ for $\tfrac12\log(x+v^2)$ is $-b_{v,k}/(2k)$ by Rodrigues' formula and $k$ integrations by parts. Completeness gives \eqref{eq:lag}. For each fixed positive width $v$ the coefficients $b_{v,k}$ decay faster than every inverse power of $k$, by the binomial lower bound on $(1+v^2/x)^k$ and integration. This permits termwise differentiation even at coincidence.
+
+Set
+\[
+ T_n(y)=\frac1{n+1}\sum_{j=0}^n e^{i(j-n/2)y},
+ \qquad \rho=\frac{n+1}{m+1}.
+\]
+The function $T_n$ is real. The squared correlation $Q$ in \eqref{eq:logcov} has numerator $|\sum_{j=0}^n e^{j(s+t+iy)}|^2$ and denominator $(\sum_{j=0}^n e^{2js})(\sum_{j=0}^m e^{2jt})$. Therefore at $s=t=0$,
+\[
+ Q=\rho T_n^2,\qquad Q_s=0,\qquad
+ Q_{st}=2\rho(T_n'^2-T_n T_n'').
+\]
+In fact, after centering each sum the remaining exponential factor is $e^{(n-m)t}$, and the centered squared numerator has zero first derivative. Insert these identities in \eqref{eq:lag}. Integration by parts in $y$ gives
+\[
+ \int_{-\pi}^{\pi} T_n^{2k-2}(T_n'^2-T_n T_n'')\,dy
+     =2k\int_{-\pi}^{\pi} T_n^{2k-2} T_n'^2\,dy .
+\]
+The boundary term vanishes since $T_n^{2k-1}T_n'$ is periodic. Consequently \eqref{eq:logcov} equals
+\begin{equation}\label{eq:finitecov}
+ \frac{n+1}{N}\sum_{k\ge1} b_{a_n,k} b_{a_m,k}\rho^k B_{n,k},
+ \quad B_{n,k}=\frac1{\pi(n+1)}\int_{-\pi}^{\pi} T_n^{2k-2} T_n'^2\,dy .
+\end{equation}
+
+For clarity, put $u=(n+1)y$. The rescaled kernel is
+\[
+ t_n(u)=T_n(u/(n+1))
+   = r(u)\frac{u/(2(n+1))}{\sin(u/(2(n+1)))} .
+\]
+On $|u|\le1$, $|t_n|\le e^{-c_0 u^2}$ and $|t_n'|\le C|u|$ uniformly for large $n$, by its Taylor expansion. On $1\le |u|\le\pi(n+1)$ it is bounded away from one in modulus, by uniform convergence on compact sets and $|t_n|\le C/|u|$. There $|t_n'|\le C/|u|$ as well. Hence $B_{n,k}\le Ck^{-3/2}$. For $k\le N^\beta$, on $|u|\le N^{1/3}$ both $t_n-r$ and $t_n'-r'$ are $O(N^{-4/3})$. Outside this interval the integrals of the squared derivatives are $O(N^{-1/3})$. It follows that
+$|B_{n,k}-B_k|\le C(kN^{-1}+N^{-1/3})$ in this range.
+Also $1-b_{v,k}\le C v\sqrt k$, since
+$1-(1+v^2/x)^{-k}\le\min(1,kv^2/x)\le v\sqrt{k/x}$.
+In \eqref{eq:finitecov} truncate at $N^\beta$, with tail $O(N^{-\beta/2})$. The preceding estimates and $|\rho^k-(n/m)^k|\le C k/N$ show that replacing the remaining factors by their limits costs $O(N^{-\beta}\log N+N^{\beta-1/3})$. This proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:cov}
+For the vector in Section~\ref{sec:replacement},
+\[
+ \Cov(T_n^G,T_m^G)=K(n/N,m/N)+O(N^{-\beta/2}) .
+\]
+The covariance conclusion of Theorem~\ref{thm:main} holds for $D_n$ and $W_n$.
+\end{proposition}
+
+\begin{proof}
+Let $Q_{nm}=\sum_j h_{nj}h_{mj}=n(n+2)/(12(m+1))$, by summing centered squares. Gaussian integration by parts and \eqref{eq:hessmean} give
+\[
+ \Cov(J_n(G),H_m(G))=2\gamma_n Q_{nm}+O(N^{6\beta}\log N),
+ \qquad \Cov(H_n(G),H_m(G))=2 Q_{nm}.
+\]
+The first identity with the indices exchanged has $\gamma_m$ in place of $\gamma_n$. The functions $R_n(G)$ are even, so their covariances with the linear sums of $L_j$ vanish. Those sums have covariance $(m_4-1)Q_{nm}$. Thus
+\[
+ \Cov(T_n^G,T_m^G)
+ =\frac{\Cov(J_n(G),J_m(G))+(m_4-3)\gamma_n\gamma_m Q_{nm}}{N}
+   +O(N^{-1+6\beta}\log N).
+\]
+Use Lemma~\ref{lem:realcov} and \eqref{eq:gamma}. Proposition~\ref{prop:replace} for coordinate products transfers the estimate to $J_n(\xi)/\sqrt N$, in particular bounding its $L^2$ norm uniformly. Proposition~\ref{prop:unsmooth} and Cauchy--Schwarz transfer the result to the two counts, with error $O(N^{-\tau})$.
+\end{proof}
+
+\section{Gaussian comparison for maxima}\label{sec:maximum}
+
+We now approximate the vector $T^G$, a function of a Gaussian vector, by a Gaussian vector in the degree coordinates. The second-order argument is in the spirit of Chatterjee \cite{Ch}. We give the multivariate estimate to keep the dependence on the number of degrees explicit.
+
+Write $X=(G,G')$, take an independent copy $X'$ and put $X_t=tX+\sqrt{1-t^2}\,X'$. Denote by $F_i(X)$ the $i$th coordinate of $T^G$. By \eqref{eq:grad}, \eqref{eq:hess} and \eqref{eq:lifted},
+\begin{equation}\label{eq:gder}
+ \||\nabla F_i(X)|\|_{1000}\le C N^{3\beta},\qquad
+ \sup_X\|\nabla^2 F_i(X)\|_{\op}\le C N^{-1/2+4\beta}.
+\end{equation}
+Indeed the extra quadratic has Hessian of norm $O(N^{-1/2})$ after normalization and gradient bounded by $C|G|/\sqrt N$. Define
+\[
+ \Gamma_{ij}(X)=\int_0^1 \E_{X'}\big[\nabla F_i(X_t)\cdot\nabla F_j(X)\big]\,dt .
+\]
+For smooth $h$ with bounded first derivatives,
+\[
+ \E F_i(X)h(F(X))=\sum_j\E\big[\Gamma_{ij}(X)(\partial_j h)(F(X))\big].
+\]
+This follows by integrating the derivative of $\E F_i(X_t)h(F(X))$ from $0$ to $1$ and using Gaussian differentiation in the cross-covariance. Taking linear $h$ gives $\E\Gamma_{ij}=\Cov(F_i,F_j)$.
+
+Differentiating $\Gamma_{ij}$ and applying \eqref{eq:gder} gives
+$\||\nabla\Gamma_{ij}|\|_{1000}\le C N^{-1/2+7\beta}$.
+The same bound up to a constant holds for $\|\Gamma_{ij}-\E\Gamma_{ij}\|_{1000}$. Indeed for a smooth $g$ integrate the derivative of $g(X\cos u+X'\sin u)$ over $0\le u\le\pi/2$. The velocity is an independent standard Gaussian at each $u$, so Jensen's and Minkowski's inequalities give
+$\|g-\E g\|_{1000}\le C\||\nabla g|\|_{1000}$.
+Taking the maximum over $O(N^2)$ entries costs at most a factor $C N^\beta$ in this estimate. Thus
+\[
+ \E\max_{ij}|\Gamma_{ij}-\E\Gamma_{ij}|\le C N^{-1/2+8\beta}.
+\]
+
+Let $Z_N=(Z(n/N))_n$ be independent of $X$. Differentiate $\E f(\sqrt u F(X)+\sqrt{1-u}Z_N)$ in $u$. The preceding identity for $F$ and Gaussian integration by parts for $Z_N$ give half the expectation of the contraction of the Hessian of $f$ with $\Gamma-\Cov(Z_N)$. Integration and Proposition~\ref{prop:cov} yield
+\begin{equation}\label{eq:gausscompare}
+ |\E f(T^G)-\E f(Z_N)|\le C |f|_2 N^{-\beta/2}.
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:max}]
+Take $\eta=\beta/100$ and $v=N^{-\eta}$. If the affine forms are $l_i$, replace their maximum by
+\[
+ T_*(z)=v^2\log\sum_i \exp(l_i(z)/v^2).
+\]
+Then $0\le T_*-T\le H v^2\log N=o(v)$. For a smooth increasing cutoff $\Phi$ equal to zero on $(-\infty,0]$ and one on $[1,\infty)$, use $f=\Phi(4(T_*-u')/v)$ with arbitrary $u'$. For $1\le j\le3$, $|f|_j\le C_L v^{-5}$. In fact the first derivative of $T_*$ is a convex combination of the slope vectors, and its second and third derivatives are their covariance and third centered moment tensors for the same weights, multiplied by $v^{-2}$ and $v^{-4}$. Their sums of absolute entries are bounded by $C_L v^{-2(j-1)}$ at order $j$.
+
+Apply \eqref{eq:replace} and \eqref{eq:gausscompare}. The total error is $O(v)$, uniformly in $u'$. By Proposition~\ref{prop:unsmooth} and a union bound the maximum of the normalized count errors over the interval of degrees is $O(N^{-\tau})$ outside an event of probability $O(N^{-7})$. Therefore both smoothing errors in $T$ are smaller than $v/8$ for all large $N$, using the slope bound. Choosing $u'=u-v/2$ for the upper bound and $u'=u+v/2$ for the lower bound gives \eqref{eq:maxtail}. This applies to either $D$ or $W$. For a single coordinate the bounded normal density also gives the Kolmogorov estimate in Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{The path laws}\label{sec:paths}
+
+We give the details connecting the comparison to the entire almost sure limit set. We use the Gaussian concentration inequality in the following form. For a finite maximum $V$ of centered Gaussian variables of variances at most $\sigma^2$,
+\begin{equation}\label{eq:gaussta}
+ \Prob(V>\E V+x)\le e^{-x^2/(2\sigma^2)}\qquad (x>0).
+\end{equation}
+This is the usual Gaussian Lipschitz concentration inequality \cite{BLM}, applied to a maximum of linear functions of standard Gaussians. Absolute maxima are included by taking both signs. Formula \eqref{eq:metric} gives finite expected suprema on every fixed compact interval, for example by summing the expected maxima of dyadic increments, bounded at level $j$ by $C\sqrt{1+j}\,2^{-j/4}$.
+
+\subsection{Convergence in distribution}
+
+Proposition~\ref{prop:max} applied to a single linear combination gives convergence of the finite-dimensional distributions by the Cramér--Wold device, using continuity of $K$ for interpolation. For fixed $a>0$ the modulus of continuity on $[a,1]$ at distance $\delta$ of $D(Nt)/\sqrt N$ is bounded by the maximum of the absolute increments between grid points in $[a/2,1]$ at distance at most $\delta+2/N$. This bound uses convex combinations of the two adjacent values at each endpoint. The corresponding Gaussian maximum is bounded by the modulus of $Z$ at the same distance. Proposition~\ref{prop:max} and continuity of $Z$ give tightness on $[a,1]$.
+
+To control $[0,a]$, discard degrees up to $2N^{1/3}$ using $|D_n|\le n$. Cover the other degrees by dyadic blocks $[M,2M]$ with $N^{1/3}\le M\le 2aN$. For fixed $u>0$ use Proposition~\ref{prop:max} on each block at threshold $u\sqrt{N/M}$ in the block normalization. The power errors sum to $o(1)$. For small $a$, \eqref{eq:gaussta} bounds the remaining probabilities by $C\exp(-c_0u^2 N/M)$, whose dyadic sum tends to zero as $a\downarrow0$. This proves the functional central limit theorem.
+
+\subsection{Compactness and the upper bound}
+
+Write $\lambda_N=\sqrt{2\log\log N}$ and $X_N(t)=D(Nt)/(\sqrt N\lambda_N)$. All statements below ignore finitely many small degrees. We repeatedly use a consequence of Proposition~\ref{prop:max} and \eqref{eq:gaussta}. On a block with scale $M=2^j$, suppose a maximum of linear forms as in the proposition has a Gaussian counterpart of uniformly bounded expected maximum and maximal standard deviation at most $\sigma+o(1)$. For every $\epsilon>0$, its probability of exceeding $(\sigma+\epsilon)\lambda_M$ is summable in $j$, since $\log\log M=\log j+O(1)$. Thus the almost sure upper limit after division by $\lambda_M$ is at most $\sigma$.
+
+First take the maximum of $|D_n|/\sqrt n$ for $M\le n\le 2M$. The corresponding Gaussian maximum is bounded by $\sup_{1\le t\le 2}|Z(t)|/\sqrt t$ and all variances are $c$. Hence
+\begin{equation}\label{eq:upper}
+ \limsup_n |D_n|/(\sqrt n\lambda_n)\le \sqrt c
+ \quad\text{almost surely}.
+\end{equation}
+This controls the paths near zero, giving $\limsup_N \sup_{t\le a}|X_N(t)|\le \sqrt{ca}$ for every fixed $a>0$. On $[a,1]$, for $M\le N\le2M$, dominate increments at distance at most $\delta$ by the largest absolute increment of $D_n/\sqrt M$ for $aM/2\le n\le 2M$ and index gaps at most $2\delta M+2$, divided by $\lambda_M$. By \eqref{eq:metric} the comparison maximum has maximal standard deviation at most $C\delta^{1/4}+o(1)$ and uniformly bounded mean. Apply the same summability argument for countably many $a,\delta$ tending to zero. Together with \eqref{eq:upper} this proves almost sure relative compactness by Arzelà--Ascoli.
+
+Fix a finite collection of positive rational times $t_i\le1$ and rational numbers $b_i$. On $M\le N\le2M$ consider the maximum of
+$\sum_i b_i D(Nt_i)/\sqrt N$.
+These are linear forms in $D_n/\sqrt M$ on one interval of comparable degrees, with bounded sums of absolute coefficients. In the Gaussian maximum the variances converge uniformly to
+\[
+ \sigma^2=\sum_{i,j} b_i b_j K(t_i,t_j)
+\]
+by continuity, linear interpolation and $K(cs,ct)=cK(s,t)$ for positive $c$. Its mean is bounded by a constant times the expected supremum of $|Z|$ on $[0,2]$. Thus every subsequential limit $f$ of the paths satisfies $\sum_i b_i f(t_i)\le\sigma$ on a single event of probability one. Continuity and both signs give this inequality for all real times and coefficients. Equivalently the functional $\sum_i b_i K(t_i,\cdot)\mapsto \sum_i b_i f(t_i)$ on the span of the kernel sections is well defined with norm at most one. The Riesz representation theorem gives $f\in\cH_K$ with norm at most one.
+
+\subsection{Independent blocks and the lower bound}
+
+Fix $q>1$, a function $f\in\cH_K$ of norm strictly less than one, positive distinct times $t_1,\ldots,t_l\le1$ and $\epsilon>0$. We prove infinitely many simultaneous approximations at these times along a subsequence of $\lfloor q^k\rfloor$. Since the paths are almost surely asymptotically equicontinuous, we may evaluate at the integer parts of $Nt_i$. Also $|D_n-W_n|=o(\sqrt n)$ almost surely by Proposition~\ref{prop:unsmooth}.
+
+Choose a large integer $r_0$ and put
+\[
+ N_k=\lfloor q^{r_0 k}\rfloor,\quad
+ a_k=N_{k-1}+1,\quad n_{k,i}=\lfloor N_k t_i\rfloor,\quad
+ \delta=q^{-r_0}<\min_i t_i .
+\]
+Let $Y_{k,i}$ be the balanced discrepancy $W$ of the polynomial whose coefficients in order are $A_{a_k},\ldots,A_{n_{k,i}}$, starting at degree zero. The vectors $Y_k$ are independent across $k$. Each has the joint law of the balanced counts at degrees $n_{k,i}-a_k$ in one fresh sequence. For each $i$ separately, reversal of the full block $0,\ldots,n_{k,i}$ yields
+\begin{equation}\label{eq:rev}
+ W_{n_{k,i}}-Y_{k,i}
+   \ \stackrel{\rm law}{=}\ -\big(W_{n_{k,i}}-W_{n_{k,i}-a_k}\big).
+\end{equation}
+This is the block reversal used in \cite[Section~5]{Kawada}. It needs no joint reversal across $i$.
+
+Put $v=(f(t_i))_i$ and $\Sigma_\delta=(K(t_i-\delta,t_j-\delta))_{ij}$. The reproducing property and strict positive definiteness give
+$v^{\mathsf T}\Sigma_0^{-1}v\le\|f\|_{\cH_K}^2<1$.
+Thus for sufficiently small $\delta$ we have $v^{\mathsf T} \Sigma_\delta^{-1}v<1$. Apply Proposition~\ref{prop:max} to the maximum of the $2l$ affine forms giving
+$\|Y_k/\sqrt{N_k}-\lambda_{N_k}v\|_\infty$.
+The comparison Gaussian covariance tends to $\Sigma_\delta$. Integrating its density on the unit cube centered at $\lambda_{N_k}v$ gives a lower bound
+\[
+ k^{-v^{\mathsf T} \Sigma_\delta^{-1}v+o(1)}
+\]
+because $\lambda_{N_k}^2=2\log k+O(1)$. This cube lies inside the box of radius $\epsilon\lambda_{N_k}/3$ even after the small comparison shift. The error $O(N_k^{-\eta})$ is summable. Independence and the second Borel--Cantelli lemma give
+\[
+ \left\|Y_k/(\sqrt{N_k}\lambda_{N_k})-v\right\|_\infty
+       \le \epsilon/3
+ \qquad\text{infinitely often almost surely}.
+\]
+
+On the other hand, for each normalized difference on the right of \eqref{eq:rev}, divided by $\sqrt{N_k}$, the comparison variance is bounded by $C\sqrt{\delta}+o(1)$ by \eqref{eq:metric}. Choose $r_0$ large enough at the outset that the two-sided Gaussian tails at $\epsilon\lambda_{N_k}/3$, allowing the comparison shift, are summable in $k$. Then \eqref{eq:rev}, Proposition~\ref{prop:max} and a finite union bound give almost surely
+\[
+ \max_i |W_{n_{k,i}}-Y_{k,i}|\le
+    (\epsilon/3)\sqrt{N_k}\lambda_{N_k}
+ \qquad\text{for all large }k .
+\]
+Combining the two estimates proves the desired simultaneous approximation.
+
+The unit ball of $\cH_K$ is compact in $C[0,1]$ by \eqref{eq:metric}, the reproducing property and the closedness characterization just proved. Take a countable dense subset consisting of functions of norm less than one, and increasing finite meshes exhausting a dense set of positive times. Apply the approximation to these functions and meshes with errors decreasing to zero. Almost sure relative compactness gives a subsequential limit equal to each chosen function. The limit set is closed, so it contains the whole ball. This holds for each fixed geometric ratio and consequently also for the sequence of all integers. This completes the proof of Theorem~\ref{thm:main}.
+
+\section*{Acknowledgment}
+
+I asked Astra, an AI assistant from OpenAI, to identify and pursue substantial open problems in the literature. I left the choice of the individual problems and methods to Astra. For this paper Astra selected the question about Littlewood polynomials, developed the extension to general real coefficients, derived and checked the arguments, and wrote the manuscript.
+
+\needspace{7\baselineskip}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BLM}
+S. Boucheron, G. Lugosi and P. Massart,
+\textit{Concentration Inequalities: A Nonasymptotic Theory of Independence},
+Oxford University Press, 2013.
+
+\bibitem{Ch}
+S. Chatterjee, Fluctuations of eigenvalues and second order Poincaré inequalities,
+Probab. Theory Related Fields \textbf{143} (2009), 1--40.
+\arxiv{0705.1224}.
+
+\bibitem{CN}
+N. A. Cook and H. H. Nguyen,
+Universality of the minimum modulus for random trigonometric polynomials,
+Discrete Anal. (2021). \arxiv{2101.07203v3}.
+
+\bibitem{DNN}
+Y. Do, H. H. Nguyen and O. Nguyen,
+Random trigonometric polynomials: universality and non-universality of the variance for the number of real roots,
+Ann. Inst. Henri Poincaré Probab. Stat. \textbf{58} (2022), 1460--1504.
+\arxiv{1912.11901v2}.
+
+\bibitem{Erdos}
+P. Erdős, Some unsolved problems,
+Magyar Tud. Akad. Mat. Kutató Int. Közl. \textbf{6} (1961), 221--254.
+\href{https://users.renyi.hu/~p_erdos/1961-22.pdf}{Original paper}.
+
+\bibitem{Kawada}
+S. Kawada,
+Universal radial laws for random polynomials: Erdős Problem \#522 and non-universal fluctuations,
+8 October 2026. \arxiv{2610.11324v1}.
+
+\bibitem{Yakir}
+O. Yakir, Approximately half of the roots of a random Littlewood polynomial are inside the disk,
+Studia Math. \textbf{261} (2021), 227--240. \arxiv{2011.06234v2}.
+\end{thebibliography}
+\end{document}
+
+
+
+
+
+
